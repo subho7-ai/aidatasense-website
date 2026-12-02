@@ -31,6 +31,7 @@ export default function App() {
         <Route path="case-studies/retail-customer-analytics" element={<RetailCustomerAnalyticsCaseStudyPage />} />
         <Route element={<Layout />}>
           <Route index element={<LandingPage />} />
+          <Route path="platforms/gateway" element={<Navigate to="/ai-landscape#ai-gateways" replace />} />
           <Route path="platforms/:slug" element={<PlatformPage />} />
           <Route path="ai-landscape" element={<AiLandscapePage />} />
           {/* Old address, kept so existing links still work */}

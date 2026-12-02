@@ -2,7 +2,6 @@ import type { ContentSection } from "@aidatasense/shared";
 import type { ComponentType } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Accordion } from "../components/Accordion";
-import { ApimTokenGovernanceDeepDive } from "../components/ApimTokenGovernanceDeepDive";
 import { ArchitectureBulletList } from "../components/ArchitectureBulletList";
 import { ArchitectureDiagram } from "../components/ArchitectureDiagram";
 import { ComparisonTable } from "../components/ComparisonTable";
@@ -33,7 +32,7 @@ import { SectionBlock } from "../components/SectionBlock";
 import { VideoSection } from "../components/VideoSection";
 import { platformContentBySlug } from "../content";
 
-const SIDE_NAV_SLUGS = ["databricks", "snowflake", "azure-fabric", "gateway"];
+const SIDE_NAV_SLUGS = ["databricks", "snowflake", "azure-fabric"];
 
 // Purpose-built sections that close out the Architecture area, per platform. The last one
 // on each list is the Data Consumers section, which gets its own "Consumers" nav link.
@@ -90,7 +89,6 @@ export function PlatformPage() {
 
   const hasSideNav = SIDE_NAV_SLUGS.includes(content.slug);
   const architectureBlocks = ARCHITECTURE_BLOCKS[content.slug] ?? [];
-  const isGateway = content.slug === "gateway";
   const hasDevOps = Boolean(content.devOpsNavHeading);
   const hasAiSection = Boolean(content.aiSections?.length);
   const hasDeepDive = Boolean(content.deepDiveSections?.length);
@@ -360,11 +358,6 @@ export function PlatformPage() {
 
   const deepDiveBlock = hasDeepDive && (
     <div id="deep-dive" className="scroll-mt-[180px]">
-      {isGateway && (
-        <div className="border-t border-slate-200 py-8">
-          <ApimTokenGovernanceDeepDive />
-        </div>
-      )}
       {content.deepDiveSections!.map((section) => (
         <SectionBlock key={section.heading} section={section} />
       ))}
