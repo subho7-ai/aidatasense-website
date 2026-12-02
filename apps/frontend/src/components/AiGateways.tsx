@@ -3,6 +3,7 @@ import bedrockLogo from "../assets/ai-aws-bedrock.svg";
 import foundryLogo from "../assets/ai-azure-foundry.svg";
 import vertexLogo from "../assets/ai-google-vertex-ai.svg";
 import { ApimTokenGovernanceDeepDive } from "./ApimTokenGovernanceDeepDive";
+import { TokenomicsFinops } from "./TokenomicsFinops";
 
 // AI gateways: model, MCP and agent gateways, the vendors that implement them (Kong, CData,
 // Azure, data platforms), and the Microsoft control plane around them (API Center, Agent 365
@@ -478,6 +479,8 @@ export function AiGateways() {
           </div>
         ))}
       </div>
+
+      <TokenomicsFinops />
 
       <details className="group mt-10 rounded-2xl border border-slate-200 bg-white">
         <summary className="cursor-pointer list-none px-5 py-4 font-semibold text-slate-900">
