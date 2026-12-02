@@ -1,73 +1,63 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, type ReactNode } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArchitectureBulletList } from "../components/ArchitectureBulletList";
 import { AgentModels } from "../components/AgentModels";
-import { AgentGovernance } from "../components/AgentGovernance";
-import { AgentRuntimeTooling } from "../components/AgentRuntimeTooling";
 import { AiVendorMap } from "../components/AiVendorMap";
 import { ArticleList } from "../components/ArticleList";
 import { Icon, type IconName } from "../components/diagramIcons";
-import { Mcp2026 } from "../components/Mcp2026";
 import { RagSection } from "../components/RagSection";
 import { ModelGovernance } from "../components/ModelGovernance";
-import { AgentSecurity } from "../components/AgentSecurity";
-import { AiGateways } from "../components/AiGateways";
-import { McpStateless } from "../components/McpStateless";
-import { McpArchitecture } from "../components/McpArchitecture";
 import { NetworkPatternBackground } from "../components/NetworkPatternBackground";
 import { PlatformSideNav } from "../components/PlatformSideNav";
 import { SectionBlock } from "../components/SectionBlock";
+import { useScrollToHash } from "../components/useScrollToHash";
 import { aiLandscapeContent } from "../content";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview" },
-  { id: "agentic-concepts", label: "Agentic concepts" },
   { id: "models", label: "Models" },
   { id: "model-governance", label: "Model governance" },
   { id: "rag", label: "RAG + CAG" },
-  { id: "mcp", label: "MCP" },
-  { id: "mcp-2026", label: "MCP 2026" },
-  { id: "mcp-stateless", label: "MCP stateless" },
-  { id: "ai-gateways", label: "AI gateways" },
-  { id: "agent-governance", label: "Agent governance" },
-  { id: "agent-runtime", label: "Agent runtime & tooling" },
-  { id: "security", label: "Security" },
   { id: "platforms", label: "Platforms" },
   { id: "vendor-map", label: "Vendor map" },
   { id: "latest", label: "Latest news" },
 ];
 
+// Sections that moved to the Agentic Design page; old links to them are forwarded there.
+const MOVED = new Set([
+  "agentic-concepts",
+  "mcp",
+  "mcp-2026",
+  "mcp-stateless",
+  "ai-gateways",
+  "finops",
+  "agent-governance",
+  "agent-runtime",
+  "security",
+]);
+
 const TOPICS: { id: string; title: string; icon: IconName; blurb: string; status?: string }[] = [
   {
-    id: "agentic-concepts",
-    title: "Agentic concepts",
+    id: "models",
+    title: "Models",
     icon: "sparkles",
-    blurb: "What makes a system an agent: planning, tool use, memory, and the plan–act–observe loop.",
+    blurb: "LLMs, SLMs, vision, reasoning and mixture-of-experts models, plus the research types to watch and how a transformer works.",
+  },
+  {
+    id: "model-governance",
+    title: "Model governance",
+    icon: "shieldCheck",
+    blurb: "Content safety, PII and PCI controls, jailbreaks, hallucination, model identity and the SDKs on each cloud.",
   },
   {
     id: "rag",
     title: "RAG + CAG",
     icon: "database",
-    blurb: "Retrieval- and cache-augmented generation: grounding answers in your own data, with vector databases, semantic search and caching.",
-    status: "New",
-  },
-  {
-    id: "mcp",
-    title: "MCP",
-    icon: "plug",
-    blurb: "Model Context Protocol: the open standard for connecting agents to tools and data.",
-    status: "New",
-  },
-  {
-    id: "security",
-    title: "Security",
-    icon: "shieldCheck",
-    blurb: "Threat modeling agents: STRIDE and MAESTRO, trust boundaries around what the agent can reach, and breaking the attack chain.",
-    status: "New",
+    blurb: "Grounding answers in your own data: vector databases, semantic search, caching and making retrieval fast.",
   },
 ];
 
-const [agenticSection, ...platformSections] = aiLandscapeContent.sections;
+const [, ...platformSections] = aiLandscapeContent.sections;
 
 function Anchor({ id, children }: { id: string; children: ReactNode }) {
   return (
@@ -78,6 +68,16 @@ function Anchor({ id, children }: { id: string; children: ReactNode }) {
 }
 
 export function AiLandscapePage() {
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  const movedTarget = hash && MOVED.has(hash.slice(1)) ? `/agentic-design${hash}` : null;
+
+  useEffect(() => {
+    if (movedTarget) navigate(movedTarget, { replace: true });
+  }, [movedTarget, navigate]);
+
+  useScrollToHash();
+
   return (
     <div className="relative isolate mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -103,32 +103,31 @@ export function AiLandscapePage() {
                   href={`#${topic.id}`}
                   className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-indigo-300"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 font-semibold text-slate-900 group-hover:text-indigo-600">
-                      <Icon name={topic.icon} className="h-5 w-5 text-indigo-500" />
-                      {topic.title}
-                    </span>
-                    {topic.status && (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                          topic.status === "New" ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-500"
-                        }`}
-                      >
-                        {topic.status}
-                      </span>
-                    )}
-                  </div>
+                  <span className="flex items-center gap-2 font-semibold text-slate-900 group-hover:text-indigo-600">
+                    <Icon name={topic.icon} className="h-5 w-5 text-indigo-500" />
+                    {topic.title}
+                  </span>
                   <p className="mt-2 text-sm text-slate-600">{topic.blurb}</p>
                 </a>
               ))}
             </div>
+            <Link
+              to="/agentic-design"
+              className="mt-3 flex items-center justify-between gap-3 rounded-xl border-2 border-indigo-200 bg-indigo-50 p-4 transition hover:border-indigo-400"
+            >
+              <span>
+                <span className="flex items-center gap-2 font-semibold text-indigo-900">
+                  <Icon name="plug" className="h-5 w-5 text-indigo-500" />
+                  Building agents?
+                </span>
+                <span className="mt-1 block text-sm text-indigo-800">
+                  Design principles, MCP, AI gateways and FinOps, agent governance, security and runtime now live on the
+                  Agentic Design page.
+                </span>
+              </span>
+              <span className="shrink-0 font-semibold text-indigo-700">Agentic Design →</span>
+            </Link>
           </Anchor>
-
-          <div className="mt-8">
-            <Anchor id="agentic-concepts">
-              <SectionBlock section={agenticSection} />
-            </Anchor>
-          </div>
 
           <Anchor id="models">
             <AgentModels />
@@ -140,34 +139,6 @@ export function AiLandscapePage() {
 
           <Anchor id="rag">
             <RagSection />
-          </Anchor>
-
-          <Anchor id="mcp">
-            <McpArchitecture />
-          </Anchor>
-
-          <Anchor id="mcp-2026">
-            <Mcp2026 />
-          </Anchor>
-
-          <Anchor id="mcp-stateless">
-            <McpStateless />
-          </Anchor>
-
-          <Anchor id="ai-gateways">
-            <AiGateways />
-          </Anchor>
-
-          <Anchor id="agent-governance">
-            <AgentGovernance />
-          </Anchor>
-
-          <Anchor id="agent-runtime">
-            <AgentRuntimeTooling />
-          </Anchor>
-
-          <Anchor id="security">
-            <AgentSecurity />
           </Anchor>
 
           <Anchor id="platforms">

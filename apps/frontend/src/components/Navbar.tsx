@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
 import { useAuth } from "../context/AuthContext";
 
@@ -8,11 +8,82 @@ const navItems = [
   { to: "/platforms/databricks", label: "Databricks" },
   { to: "/platforms/snowflake", label: "Snowflake" },
   { to: "/platforms/azure-fabric", label: "Microsoft Fabric" },
-  { to: "/ai-landscape", label: "AI Landscape" },
   { to: "/courses", label: "Courses" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
+
+// Shown as an "AI" dropdown, placed after the platform links.
+const AI_MENU_AFTER = "/platforms/azure-fabric";
+const aiItems = [
+  { to: "/ai-landscape", label: "AI Landscape", desc: "Models, model governance, RAG + CAG, platforms and news" },
+  { to: "/agentic-design", label: "Agentic Design", desc: "Design principles, MCP, gateways, governance, security, runtime" },
+];
+
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">
+      <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.06l3.71-3.83a.75.75 0 1 1 1.08 1.04l-4.25 4.39a.75.75 0 0 1-1.08 0L5.21 8.27a.75.75 0 0 1 .02-1.06z" clipRule="evenodd" />
+    </svg>
+  );
+}
+
+function AiMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+  const active = aiItems.some((i) => pathname.startsWith(i.to));
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-haspopup="true"
+        className={`${navLinkClass({ isActive: active })} flex items-center gap-1`}
+      >
+        AI
+        <ChevronIcon open={open} />
+      </button>
+      {open && (
+        <div className="absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+            {aiItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => `block rounded-lg px-3 py-2.5 transition-colors ${isActive ? "bg-indigo-50" : "hover:bg-slate-50"}`}
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className={`block text-sm font-semibold ${isActive ? "text-indigo-600" : "text-slate-900"}`}>{item.label}</span>
+                    <span className="mt-0.5 block text-xs text-slate-500">{item.desc}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 const socialLinks = [
   {
@@ -137,9 +208,12 @@ export function Navbar() {
         <div className="hidden items-center gap-6 md:flex">
           <div className="flex items-center gap-1">
             {navItems.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
-                {item.label}
-              </NavLink>
+              <div key={item.to} className="contents">
+                <NavLink to={item.to} end={item.end} className={navLinkClass}>
+                  {item.label}
+                </NavLink>
+                {item.to === AI_MENU_AFTER && <AiMenu />}
+              </div>
             ))}
           </div>
           <div className="flex items-center gap-2 border-l border-slate-200 pl-6">
@@ -187,9 +261,21 @@ export function Navbar() {
         <div className="border-t border-slate-200 bg-white md:hidden">
           <div className="space-y-1 px-4 py-4">
             {navItems.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end} className={mobileNavLinkClass} onClick={closeMobileMenu}>
-                {item.label}
-              </NavLink>
+              <div key={item.to}>
+                <NavLink to={item.to} end={item.end} className={mobileNavLinkClass} onClick={closeMobileMenu}>
+                  {item.label}
+                </NavLink>
+                {item.to === AI_MENU_AFTER && (
+                  <div className="mt-1">
+                    <p className="px-3 pt-2 text-xs font-bold uppercase tracking-widest text-slate-400">AI</p>
+                    {aiItems.map((ai) => (
+                      <NavLink key={ai.to} to={ai.to} className={({ isActive }) => `${mobileNavLinkClass({ isActive })} pl-6`} onClick={closeMobileMenu}>
+                        {ai.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </div>
 

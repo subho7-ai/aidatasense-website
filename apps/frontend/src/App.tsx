@@ -5,6 +5,7 @@ import { ScrollToTop } from "./components/ScrollToTop";
 import { AboutPage } from "./pages/AboutPage";
 import { AccountPage } from "./pages/AccountPage";
 import { AiLandscapePage } from "./pages/AiLandscapePage";
+import { AgenticDesignPage } from "./pages/AgenticDesignPage";
 import { ContactPage } from "./pages/ContactPage";
 import { CoursesPage } from "./pages/CoursesPage";
 import { EtlMigrationCaseStudyPage } from "./pages/EtlMigrationCaseStudyPage";
@@ -31,9 +32,10 @@ export default function App() {
         <Route path="case-studies/retail-customer-analytics" element={<RetailCustomerAnalyticsCaseStudyPage />} />
         <Route element={<Layout />}>
           <Route index element={<LandingPage />} />
-          <Route path="platforms/gateway" element={<Navigate to="/ai-landscape#ai-gateways" replace />} />
+          <Route path="platforms/gateway" element={<Navigate to="/agentic-design#ai-gateways" replace />} />
           <Route path="platforms/:slug" element={<PlatformPage />} />
           <Route path="ai-landscape" element={<AiLandscapePage />} />
+          <Route path="agentic-design" element={<AgenticDesignPage />} />
           {/* Old address, kept so existing links still work */}
           <Route path="ai-progress" element={<Navigate to="/ai-landscape" replace />} />
           <Route path="courses" element={<CoursesPage />} />
