@@ -37,6 +37,8 @@ export interface ContentSection {
   internalLink?: { label: string; to: string };
   integrations?: IntegrationsData;
   comparisonTable?: ComparisonTableData;
+  /** An illustrative code sample, rendered after the body text. */
+  code?: { title: string; content: string };
 }
 
 export interface VideoResource {
@@ -59,6 +61,8 @@ export interface ArchitectureDiagramData {
   layers?: ArchitectureLayer[];
   summary?: string;
   summaryBullets?: string[];
+  /** Heading shown above summaryBullets; omit for no heading. */
+  summaryBulletsHeading?: string;
   accordion?: {
     heading: string;
     items: AccordionItem[];
@@ -92,6 +96,8 @@ export interface PlatformContent {
   architectureBullets: string[];
   architectureDiagram?: ArchitectureDiagramData;
   architectureExtraSections?: ContentSection[];
+  /** Keep every Overview section before Architecture, instead of splitting after the first. */
+  keepOverviewSectionsTogether?: boolean;
   sections: ContentSection[];
   sidebarSections?: ContentSection[];
   sidebarReferences?: ReferenceLink[];

@@ -20,6 +20,7 @@ import { SnowflakeObjectHierarchy } from "../components/SnowflakeObjectHierarchy
 import { SnowflakePillars } from "../components/SnowflakePillars";
 import { SnowflakePlatformArchitecture } from "../components/SnowflakePlatformArchitecture";
 import { FabricDataConsumers } from "../components/FabricDataConsumers";
+import { FabricDataEngineering } from "../components/FabricDataEngineering";
 import { FabricDevOpsFlow } from "../components/FabricDevOpsFlow";
 import { FabricGovernance } from "../components/FabricGovernance";
 import { FabricObjectHierarchy } from "../components/FabricObjectHierarchy";
@@ -44,7 +45,13 @@ const ARCHITECTURE_BLOCKS: Record<string, ComponentType[]> = {
     DatabricksGovernance,
     DatabricksDataConsumers,
   ],
-  "azure-fabric": [FabricPlatformArchitecture, FabricObjectHierarchy, FabricGovernance, FabricDataConsumers],
+  "azure-fabric": [
+    FabricPlatformArchitecture,
+    FabricObjectHierarchy,
+    FabricDataEngineering,
+    FabricGovernance,
+    FabricDataConsumers,
+  ],
   snowflake: [
     SnowflakePlatformArchitecture,
     SnowflakeObjectHierarchy,
@@ -57,7 +64,10 @@ const ARCHITECTURE_BLOCKS: Record<string, ComponentType[]> = {
 // Extra side-nav links for sections inside the Architecture area, listed in page order.
 const ARCHITECTURE_NAV: Record<string, { id: string; label: string }[]> = {
   databricks: [{ id: "governance", label: "Governance" }],
-  "azure-fabric": [{ id: "governance", label: "Governance" }],
+  "azure-fabric": [
+    { id: "data-engineering", label: "Data engineering" },
+    { id: "governance", label: "Governance" },
+  ],
   snowflake: [
     { id: "data-engineering", label: "Data engineering" },
     { id: "governance", label: "Governance" },
@@ -118,7 +128,7 @@ export function PlatformPage() {
   // Platforms with purpose-built architecture sections (Databricks, Snowflake) show their
   // first Overview section before Architecture and the rest after it; elsewhere all
   // Overview content precedes Architecture.
-  const splitsOverview = architectureBlocks.length > 0;
+  const splitsOverview = architectureBlocks.length > 0 && !content.keepOverviewSectionsTogether;
   const preArchitectureSections = splitsOverview ? overviewSections.slice(0, 1) : overviewSections;
   const postArchitectureSections = splitsOverview ? overviewSections.slice(1) : [];
 
@@ -164,14 +174,21 @@ export function PlatformPage() {
               )}
             </div>
             {content.architectureDiagram.summaryBullets ? (
-              <ul className="space-y-2 text-slate-600">
-                {content.architectureDiagram.summaryBullets.map((bullet) => (
-                  <li key={bullet} className="flex gap-2">
-                    <span className="text-indigo-500">•</span>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
+              <div>
+                {content.architectureDiagram.summaryBulletsHeading && (
+                  <h3 className="text-lg font-semibold text-slate-900">
+                    {content.architectureDiagram.summaryBulletsHeading}
+                  </h3>
+                )}
+                <ul className={`space-y-2 text-slate-600 ${content.architectureDiagram.summaryBulletsHeading ? "mt-3" : ""}`}>
+                  {content.architectureDiagram.summaryBullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-2">
+                      <span className="text-indigo-500">•</span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : content.architectureDiagram.summary ? (
               <p className="text-slate-600">{content.architectureDiagram.summary}</p>
             ) : (
@@ -206,7 +223,7 @@ export function PlatformPage() {
         <SectionBlock key={section.heading} section={section} />
       ))}
       {content.architectureExtraSections?.map((section) => (
-        <SectionBlock key={section.heading} section={section} />
+        <div key={section.heading}>{renderSection(section)}</div>
       ))}
       {architectureBlocks.map((Block, index) => (
         <Block key={index} />
@@ -393,11 +410,19 @@ export function PlatformPage() {
       content.videos || content.sidebarReferences?.length || content.sidebarSections?.length || content.comparisonTable,
     );
     return (
-      <div className="relative isolate mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div
+        className={`relative isolate mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 ${
+          content.slug === "azure-fabric" || content.slug === "databricks"
+            ? "overflow-x-clip"
+            : ""
+        }`}
+      >
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <NetworkPatternBackground />
         </div>
-        <div className={`grid gap-10 ${hasSidebar ? "lg:grid-cols-[180px_1fr_224px]" : "lg:grid-cols-[180px_1fr]"}`}>
+        <div
+          className={`grid grid-cols-1 gap-10 ${hasSidebar ? "lg:grid-cols-[180px_minmax(0,1fr)_224px]" : "lg:grid-cols-[180px_minmax(0,1fr)]"}`}
+        >
           <PlatformSideNav items={navItems} />
           <div>
             {header}
