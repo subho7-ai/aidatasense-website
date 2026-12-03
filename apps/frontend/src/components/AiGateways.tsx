@@ -2,8 +2,8 @@ import anthropicLogo from "../assets/ai-anthropic.svg";
 import bedrockLogo from "../assets/ai-aws-bedrock.svg";
 import foundryLogo from "../assets/ai-azure-foundry.svg";
 import vertexLogo from "../assets/ai-google-vertex-ai.svg";
+import { Link } from "react-router-dom";
 import { ApimTokenGovernanceDeepDive } from "./ApimTokenGovernanceDeepDive";
-import { TokenomicsFinops } from "./TokenomicsFinops";
 
 // AI gateways: model, MCP and agent gateways, the vendors that implement them (Kong, CData,
 // Azure, data platforms), and the Microsoft control plane around them (API Center, Agent 365
@@ -480,7 +480,19 @@ export function AiGateways() {
         ))}
       </div>
 
-      <TokenomicsFinops />
+      <Link
+        to="/ai-landscape#finops"
+        className="mt-10 flex items-center justify-between gap-3 rounded-xl border-2 border-indigo-200 bg-indigo-50 p-4 transition hover:border-indigo-400"
+      >
+        <span>
+          <span className="block font-semibold text-indigo-900">Who pays for the tokens?</span>
+          <span className="mt-1 block text-sm text-indigo-800">
+            Charging business units for a shared Foundry model, deployment types, Fireworks pay-per-token and the
+            Ignite FinOps updates are in Tokenomics and FinOps on the AI Landscape page.
+          </span>
+        </span>
+        <span className="shrink-0 font-semibold text-indigo-700">Tokenomics &amp; FinOps →</span>
+      </Link>
 
       <details className="group mt-10 rounded-2xl border border-slate-200 bg-white">
         <summary className="cursor-pointer list-none px-5 py-4 font-semibold text-slate-900">

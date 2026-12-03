@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { AgentGovernance } from "../components/AgentGovernance";
+import { AgentIdentityAccess } from "../components/AgentIdentityAccess";
 import { AgentRuntimeTooling } from "../components/AgentRuntimeTooling";
 import { AgentSecurity } from "../components/AgentSecurity";
 import { AiGateways } from "../components/AiGateways";
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { id: "mcp-stateless", label: "MCP stateless" },
   { id: "ai-gateways", label: "AI gateways" },
   { id: "agent-governance", label: "Agent governance" },
+  { id: "agent-identity", label: "Identity & access" },
   { id: "security", label: "Security" },
   { id: "agent-runtime", label: "Agent runtime & tooling" },
   { id: "production", label: "Anti-patterns & production" },
@@ -51,7 +53,7 @@ const JOURNEY: { stage: string; color: string; items: { id: string; label: strin
       { id: "mcp", label: "MCP" },
       { id: "mcp-2026", label: "MCP 2026" },
       { id: "mcp-stateless", label: "MCP stateless" },
-      { id: "ai-gateways", label: "AI gateways & FinOps" },
+      { id: "ai-gateways", label: "AI gateways" },
     ],
   },
   {
@@ -59,6 +61,7 @@ const JOURNEY: { stage: string; color: string; items: { id: string; label: strin
     color: "#7c3aed",
     items: [
       { id: "agent-governance", label: "Agent governance" },
+      { id: "agent-identity", label: "Identity & access" },
       { id: "security", label: "Security" },
     ],
   },
@@ -163,6 +166,9 @@ export function AgenticDesignPage() {
 
           <Anchor id="agent-governance">
             <AgentGovernance />
+          </Anchor>
+          <Anchor id="agent-identity">
+            <AgentIdentityAccess />
           </Anchor>
           <Anchor id="security">
             <AgentSecurity />

@@ -524,8 +524,8 @@ function IgniteGrid() {
 
 export function TokenomicsFinops() {
   return (
-    <div id="finops" className="scroll-mt-[180px]">
-      <h3 className="mt-10 text-lg font-semibold text-slate-900">Tokenomics and FinOps</h3>
+    <div className="border-t border-slate-200 py-8">
+      <h2 className="text-2xl font-semibold text-slate-900">Tokenomics and FinOps</h2>
       <p className="mt-3 text-slate-600">
         Every model call is a small bill. The gateway is where those bills get a name attached: which business unit,
         which app, which agent. This is how one shared Foundry model gets paid for fairly.

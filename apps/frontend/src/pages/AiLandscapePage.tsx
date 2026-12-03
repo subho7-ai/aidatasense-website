@@ -6,6 +6,7 @@ import { AiVendorMap } from "../components/AiVendorMap";
 import { ArticleList } from "../components/ArticleList";
 import { Icon, type IconName } from "../components/diagramIcons";
 import { RagSection } from "../components/RagSection";
+import { TokenomicsFinops } from "../components/TokenomicsFinops";
 import { ModelGovernance } from "../components/ModelGovernance";
 import { NetworkPatternBackground } from "../components/NetworkPatternBackground";
 import { PlatformSideNav } from "../components/PlatformSideNav";
@@ -21,6 +22,7 @@ const NAV_ITEMS = [
   { id: "platforms", label: "Platforms" },
   { id: "vendor-map", label: "Vendor map" },
   { id: "latest", label: "Latest news" },
+  { id: "finops", label: "Tokenomics & FinOps" },
 ];
 
 // Sections that moved to the Agentic Design page; old links to them are forwarded there.
@@ -30,7 +32,6 @@ const MOVED = new Set([
   "mcp-2026",
   "mcp-stateless",
   "ai-gateways",
-  "finops",
   "agent-governance",
   "agent-runtime",
   "security",
@@ -54,6 +55,12 @@ const TOPICS: { id: string; title: string; icon: IconName; blurb: string; status
     title: "RAG + CAG",
     icon: "database",
     blurb: "Grounding answers in your own data: vector databases, semantic search, caching and making retrieval fast.",
+  },
+  {
+    id: "finops",
+    title: "Tokenomics & FinOps",
+    icon: "chart",
+    blurb: "How tokens are billed, Foundry deployment types, Fireworks pay-per-token and charging business units for a shared model.",
   },
 ];
 
@@ -96,7 +103,7 @@ export function AiLandscapePage() {
           <p className="mt-4 text-lg text-slate-600">{aiLandscapeContent.heroSummary}</p>
 
           <Anchor id="overview">
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {TOPICS.map((topic) => (
                 <a
                   key={topic.id}
@@ -121,7 +128,7 @@ export function AiLandscapePage() {
                   Building agents?
                 </span>
                 <span className="mt-1 block text-sm text-indigo-800">
-                  Design principles, MCP, AI gateways and FinOps, agent governance, security and runtime now live on the
+                  Design principles, MCP, AI gateways, agent governance, security and runtime now live on the
                   Agentic Design page.
                 </span>
               </span>
@@ -166,6 +173,10 @@ export function AiLandscapePage() {
                 <ArticleList articles={aiLandscapeContent.articles} />
               </div>
             </div>
+          </Anchor>
+
+          <Anchor id="finops">
+            <TokenomicsFinops />
           </Anchor>
         </div>
       </div>
